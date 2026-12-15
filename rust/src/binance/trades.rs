@@ -444,7 +444,7 @@ pub fn process_binance_month<P: AsRef<Path>>(
             archive
                 .by_index(i)
                 .ok()
-                .and_then(|f| f.name().ends_with(".csv").then_some(()))
+                .and_then(|f| f.name().ok()?.ends_with(".csv").then_some(()))
                 .is_some()
         })
         .ok_or_else(|| BinanceError::ZipError("No CSV file found in archive".to_string()))?;
